@@ -1,0 +1,21 @@
+name: Kernel Tests
+
+on:
+  pull_request:
+    branches: [ "**" ]
+    paths:
+      - 'src/**'
+      - '.github/workflows/kernel-tests.yml'
+      - '.github/workflows/kernel-test-results.yml'
+
+permissions:
+  contents: read
+  checks: write
+
+jobs:
+  helloworld-results:
+    uses: ./.github/workflows/kernel-test-results.yml
+    with:
+      suite_name: HelloWorld
+      head_ref: ${{ github.head_ref || github.ref_name }}
+      event_name: ${{ github.event_name }}
